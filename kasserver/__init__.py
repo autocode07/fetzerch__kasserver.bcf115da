@@ -76,19 +76,8 @@ class KasServer:
         }
 
         def _send_request(request):
-            try:
-                result = self._client.service.KasApi(json.dumps(request))
-                time.sleep(KasServer.FLOOD_TIMEOUT)
-                return result
-            except zeep.exceptions.Fault as exc:
-                if exc.message == "flood_protection":
-                    timeout = (
-                        math.ceil(float(exc.detail.text)) + KasServer.FLOOD_TIMEOUT
-                    )
-                    LOGGER.warning("Hit flood protection, retrying in %ds", timeout)
-                    time.sleep(timeout)
-                    return _send_request(request)
-                raise
+            """TODO: Implement this function"""
+            pass
 
         return _send_request(request)
 
