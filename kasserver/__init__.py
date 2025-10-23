@@ -77,7 +77,6 @@ class KasServer:
 
         def _send_request(request):
             try:
-                result = self._client.service.KasApi(json.dumps(request))
                 time.sleep(KasServer.FLOOD_TIMEOUT)
                 return result
             except zeep.exceptions.Fault as exc:
