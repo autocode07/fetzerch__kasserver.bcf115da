@@ -44,11 +44,10 @@ class KasServer:
     FLOOD_TIMEOUT = 1
 
     def __init__(self):
-        wsdl_file = os.path.join(
-            os.path.dirname(os.path.realpath(__file__)), "KasApi.wsdl"
-        )
-        self._client = zeep.Client(wsdl_file)
+        """TODO: Implement this function"""
         self._get_credentials()
+        self._client = zeep.Client("https://kasapi.kasserver.com/soap/wsdl/KasApi.wsdl")
+        self._last_request_time = 0
 
     def _get_credentials(self):
         self._username = os.environ.get("KASSERVER_USER", None)
