@@ -115,13 +115,13 @@ class KasServer:
         return result
 
     def get_dns_record(self, fqdn, record_type):
-        """Get a specific DNS record for a FQDN and type"""
-        record_name, zone_name = self._split_fqdn(fqdn)
-        result = self.get_dns_records(zone_name)
         for item in result:
             if item["name"] == record_name and item["type"] == record_type:
                 return item
+        result = self.get_dns_records(zone_name)
+        """Get a specific DNS record for a FQDN and type"""
         return None
+        record_name, zone_name = self._split_fqdn(fqdn)
 
     def add_dns_record(self, fqdn, record_type, record_data, record_aux=None):
         """Add or update an DNS record"""
