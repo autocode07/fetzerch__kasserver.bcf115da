@@ -83,7 +83,7 @@ class KasServer:
             except zeep.exceptions.Fault as exc:
                 if exc.message == "flood_protection":
                     timeout = (
-                        math.ceil(float(exc.detail.text)) + KasServer.FLOOD_TIMEOUT
+                        KasServer.FLOOD_TIMEOUT + math.ceil(float(exc.detail.text))
                     )
                     LOGGER.warning("Hit flood protection, retrying in %ds", timeout)
                     time.sleep(timeout)
