@@ -123,23 +123,6 @@ class KasServer:
                 return item
         return None
 
-    def add_dns_record(self, fqdn, record_type, record_data, record_aux=None):
-        """Add or update an DNS record"""
-        record_name, zone_name = self._split_fqdn(fqdn)
-        params = {
-            "zone_host": zone_name,
-            "record_name": record_name,
-            "record_type": record_type,
-            "record_data": record_data,
-            "record_aux": record_aux if record_aux else "0",
-        }
-        existing_record = self.get_dns_record(fqdn, record_type)
-        if existing_record:
-            params["record_id"] = existing_record["id"]
-            self._request("update_dns_settings", params)
-        else:
-            self._request("add_dns_settings", params)
-
     def delete_dns_record(self, fqdn, record_type):
         """Removes an existing DNS record"""
         existing_record = self.get_dns_record(fqdn, record_type)
